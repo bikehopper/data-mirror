@@ -1,4 +1,4 @@
-import { GTFS_RT_SERVICE_ALERTS_URL_TEMPLATE, GTFS_RT_TRIP_UPDATES_URL_TEMPLATE, GTFS_RT_VEHICLE_POSITIONS_URL_TEMPLATE } from './env.js';
+import { GTFS_RT_SERVICE_ALERTS_URL_TEMPLATE, GTFS_RT_TRIP_UPDATES_URL_TEMPLATE, GTFS_RT_VEHICLE_POSITIONS_URL_TEMPLATE } from './env.ts';
 
 export type RealtimeSourceType = 'vehicle_positions' | 'service_alerts' | 'trip_updates';
 

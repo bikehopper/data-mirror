@@ -1,7 +1,7 @@
 import { expect, test, vi, beforeEach, afterEach } from 'vitest';
-import { getRealtimePbf, resetInternalPbfCacheState } from '../fetch-rt-pbfs.js';
+import { getRealtimePbf, resetInternalPbfCacheState } from '../fetch-rt-pbfs.ts';
 
-vi.mock('../../env.js', () => {
+vi.mock('../../env.ts', () => {
   return {
     API_511_KEY_POOL: [ 'foo', 'baz', 'bar', 'test', 'bry' , 'wtf'],
     GTFS_RT_UPDATE_INTERVAL_MS: 300,

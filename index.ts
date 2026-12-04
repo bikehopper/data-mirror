@@ -1,15 +1,15 @@
 import express from 'express';
-import { CHECKSUMS, DATA_PATH, updateFiles } from './lib/fetch-files.js';
+import { CHECKSUMS, DATA_PATH, updateFiles } from './lib/fetch-files.ts';
 import path from 'node:path';
-import { PORT } from './env.js';
+import { PORT } from './env.ts';
 import { pinoHttp } from 'pino-http';
-import logger from './lib/logger.js';
+import logger from './lib/logger.ts';
 import helmet from 'helmet';
-import { restartServices } from './lib/restart-services.js';
-import { FILES, type SourceDataFileType } from './files.js';
-import { isLocalhost } from './lib/is-localhost.js';
-import { getRealtimePbf } from './lib/fetch-rt-pbfs.js';
-import { REALTIME_PBFS, type RealtimeSourceType } from './rt-pbfs.js';
+import { restartServices } from './lib/restart-services.ts';
+import { FILES, type SourceDataFileType } from './files.ts';
+import { isLocalhost } from './lib/is-localhost.ts';
+import { getRealtimePbf } from './lib/fetch-rt-pbfs.ts';
+import { REALTIME_PBFS, type RealtimeSourceType } from './rt-pbfs.ts';
 
 updateFiles();
 const app = express();
@@ -25,7 +25,15 @@ app.use((req, res, next) => {
 
 // Used by coolify for healthchecks
 app.get('/health', (req, res) => {
-  res.sendStatus(200);
+
+  const numFiles = Object.keys(FILES).length;
+  const loadedFiles = CHECKSUMS.size;
+
+  if (numFiles === loadedFiles) {
+    res.sendStatus(200);
+  } else {
+    res.sendStatus(503);
+  }
   res.end();
 });
 

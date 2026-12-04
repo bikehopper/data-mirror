@@ -1,10 +1,10 @@
-import { ELEVATORS_CSV_URL, GTFS_URL, OSM_PBF_URL, REGION_CONFIG_URL } from '../env.js';
+import { ELEVATORS_CSV_URL, GTFS_URL, OSM_PBF_URL, REGION_CONFIG_URL } from '../env.ts';
 import path from 'node:path';
 import fs, { existsSync, mkdirSync, rmSync } from 'node:fs';
-import { calcChecksum } from './calc-checksum.js';
-import { fetchBlob } from './fetch-blob.js';
-import logger from './logger.js';
-import { FILES, type SourceDataFileType } from '../files.js';
+import { calcChecksum } from './calc-checksum.ts';
+import { fetchBlob } from './fetch-blob.ts';
+import logger from './logger.ts';
+import { FILES, type SourceDataFileType } from '../files.ts';
 
 export const CHECKSUMS: Map<SourceDataFileType, string> = new Map();
 
@@ -17,30 +17,27 @@ export const updateFiles = async (): Promise<void> => {
   }
 
   isUpdating = true;
-  // Fetch Files from sources
-  const fileBuffers: Map<SourceDataFileType, Buffer> = new Map();
   for (const [fileType, fileInfo] of Object.entries(FILES)) {
-    const buff = await fetchBlob(fileInfo.source, (value: string) => logger.info(value));
-    fileBuffers.set(fileType as SourceDataFileType, buff);
-  }
-
-  logger.info('Finished fetching data');
-
-  // Calculate checksums
-  for(const [fileType, buffer] of fileBuffers.entries()){
-    CHECKSUMS.set(fileType, calcChecksum(buffer));
-  }
-
-  logger.info(JSON.stringify(CHECKSUMS, null, 2));
-
-  // Intentionally using sync IO here
-  // Avoid dealing with edge-cases of file-write being in-progress while a request comes in
-  if (existsSync(DATA_PATH)) {
-    rmSync(DATA_PATH, {recursive: true});
-  }
-  mkdirSync(DATA_PATH);
-  for(const [fileType, buffer] of fileBuffers.entries()){
-    fs.writeFileSync(path.join(DATA_PATH, FILES[fileType].name), buffer);
+    const type = fileType as SourceDataFileType;
+    try {
+      const buff = await fetchBlob(fileInfo.source, (value: string) => logger.info(value));
+  
+      CHECKSUMS.set(type, calcChecksum(buff));
+  
+      logger.info(`Finished updating ${type}`);
+      // Intentionally using sync IO here
+      // Avoid dealing with edge-cases of file-write being in-progress while a request comes in
+      const fileLocation = path.join(DATA_PATH, FILES[type].name);
+      // clear existing 
+      if (existsSync(fileLocation)) {
+        rmSync(fileLocation);
+      }
+  
+      // make new version
+      fs.writeFileSync(fileLocation, buff);
+    } catch (e) {
+      logger.error(`Failed to download ${type}, reason ${e}`);
+    }
   }
 
   isUpdating = false;

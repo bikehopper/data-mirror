@@ -1,8 +1,8 @@
-import { API_511_KEY_POOL, GTFS_RT_UPDATE_INTERVAL_MS } from '../env.js';
-import { REALTIME_PBFS, type RealtimeSourceType } from '../rt-pbfs.js';
-import { ApiKeyPool } from './api-key-pool.js';
-import { fetchBlob } from './fetch-blob.js';
-import logger from './logger.js';
+import { API_511_KEY_POOL, GTFS_RT_UPDATE_INTERVAL_MS } from '../env.ts';
+import { REALTIME_PBFS, type RealtimeSourceType } from '../rt-pbfs.ts';
+import { ApiKeyPool } from './api-key-pool.ts';
+import { fetchBlob } from './fetch-blob.ts';
+import logger from './logger.ts';
 
 const pbfCache: Map<RealtimeSourceType, Buffer> = new Map();
 let lastUpdateTime: number = -1;
