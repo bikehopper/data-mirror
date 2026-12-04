@@ -5,7 +5,7 @@
   "main": "index.ts",
   "type": "module",
   "bin": {
-    "sync-data": "dist/bin/cli.js"
+    "sync-data": "bin/cli.ts"
   },
   "engines": {
     "node": ">=26.14.0",
