@@ -17,6 +17,15 @@ export const updateFiles = async (): Promise<void> => {
   }
 
   isUpdating = true;
+
+  try{
+    if (!existsSync(DATA_PATH)) {
+      mkdirSync(DATA_PATH);
+    } 
+  } catch (e) {
+    logger.error(`Failed to create data dir, reason ${e}`);
+  }
+
   for (const [fileType, fileInfo] of Object.entries(FILES)) {
     const type = fileType as SourceDataFileType;
     try {
