@@ -4,9 +4,9 @@ import { program } from 'commander';
 import { extract } from 'tar';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { calcChecksum } from '../lib/calc-checksum.js';
-import { fetchBlob } from '../lib/fetch-blob.js';
-import { FILES, type SourceDataFileType } from '../files.js';
+import { calcChecksum } from '../lib/calc-checksum.ts';
+import { fetchBlob } from '../lib/fetch-blob.ts';
+import { FILES, type SourceDataFileType } from '../files.ts';
 
 program
   .name('bikehopper/sync-data')

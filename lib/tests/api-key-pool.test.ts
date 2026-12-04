@@ -1,5 +1,5 @@
 import { expect, test, afterEach, vi } from 'vitest';
-import { ApiKeyPool } from '../api-key-pool.js';
+import { ApiKeyPool } from '../api-key-pool.ts';
 
 afterEach(() => {
   vi.restoreAllMocks(); // Restores Math.random() to its original state

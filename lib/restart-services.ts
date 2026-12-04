@@ -1,5 +1,5 @@
-import { REFRESH_KEY } from '../env.js';
-import logger from './logger.js';
+import { REFRESH_KEY } from '../env.ts';
+import logger from './logger.ts';
 
 export const restartServices = async (): Promise<void> => {
   if (REFRESH_KEY) {

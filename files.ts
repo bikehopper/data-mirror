@@ -1,4 +1,4 @@
-import { ELEVATION_URL, ELEVATORS_CSV_URL, GTFS_URL, OSM_PBF_URL, REGION_CONFIG_URL } from './env.js';
+import { ELEVATION_URL, ELEVATORS_CSV_URL, GTFS_URL, OSM_PBF_URL, REGION_CONFIG_URL } from './env.ts';
 
 export type SourceDataFileType = 'gtfs' | 'osm' | 'region_config' | 'elevators' | 'elevation';
 export type SourceDataFileInfo = { name: string, source: string};
