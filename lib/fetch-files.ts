@@ -1,8 +1,6 @@
-import { ELEVATORS_CSV_URL, GTFS_URL, OSM_PBF_URL, REGION_CONFIG_URL } from '../env.ts';
 import path from 'node:path';
-import fs, { existsSync, mkdirSync, rmSync } from 'node:fs';
-import { calcChecksum } from './calc-checksum.ts';
-import { fetchBlob } from './fetch-blob.ts';
+import { existsSync, mkdirSync, renameSync, rmSync } from 'node:fs';
+import { fetchBlobToDisk } from './fetch-blob.ts';
 import logger from './logger.ts';
 import { FILES, type SourceDataFileType } from '../files.ts';
 
@@ -29,21 +27,23 @@ export const updateFiles = async (): Promise<void> => {
   for (const [fileType, fileInfo] of Object.entries(FILES)) {
     const type = fileType as SourceDataFileType;
     try {
-      const buff = await fetchBlob(fileInfo.source, (value: string) => logger.info(value));
+      const fileLocation = path.join(DATA_PATH, FILES[type].name);
+
+      // Download file as `*.tmp` so we don't overwrite the existing known good file
+      // Incase of mid-download network blips
+      const tmpFile = `${fileLocation}.tmp`;
+      const checksum = await fetchBlobToDisk(fileInfo.source, tmpFile,(value: string) => logger.info(value));
   
-      CHECKSUMS.set(type, calcChecksum(buff));
+      CHECKSUMS.set(type, checksum);
   
       logger.info(`Finished updating ${type}`);
       // Intentionally using sync IO here
       // Avoid dealing with edge-cases of file-write being in-progress while a request comes in
-      const fileLocation = path.join(DATA_PATH, FILES[type].name);
-      // clear existing 
+      // Atomically update the file in place by removing teh old file, and renaming the temp file
       if (existsSync(fileLocation)) {
         rmSync(fileLocation);
       }
-  
-      // make new version
-      fs.writeFileSync(fileLocation, buff);
+      renameSync(tmpFile, fileLocation);
     } catch (e) {
       logger.error(`Failed to download ${type}, reason ${e}`);
     }

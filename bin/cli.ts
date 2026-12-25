@@ -4,8 +4,8 @@ import { program } from 'commander';
 import { extract } from 'tar';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { calcChecksum } from '../lib/calc-checksum.ts';
-import { fetchBlob } from '../lib/fetch-blob.ts';
+import { calcChecksumInMemory } from '../lib/calc-checksum.ts';
+import { fetchBlobInMemory } from '../lib/fetch-blob.ts';
 import { FILES, type SourceDataFileType } from '../files.ts';
 
 program
@@ -44,7 +44,7 @@ const updateFileIfNecessary = async (fileType: SourceDataFileType) => {
     needsDownload = true;
   } else {
     if (checksums[fileType]) {
-      const checksum = calcChecksum(Buffer.from(readFileSync(filepath)));
+      const checksum = calcChecksumInMemory(Buffer.from(readFileSync(filepath)));
       if (checksum !== checksums[fileType]) {
         needsDownload = true;
       }
@@ -52,7 +52,7 @@ const updateFileIfNecessary = async (fileType: SourceDataFileType) => {
   }
 
   if (needsDownload) {
-    const buffer = await fetchBlob(options.rootUrl+'/'+filename, console.log, true);
+    const buffer = await fetchBlobInMemory(options.rootUrl+'/'+filename, console.log, true);
     writeFileSync(filepath, buffer);
 
     // special case for extracting elevation tarball
