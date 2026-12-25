@@ -1,7 +1,7 @@
 import { API_511_KEY_POOL, GTFS_RT_UPDATE_INTERVAL_MS } from '../env.ts';
 import { REALTIME_PBFS, type RealtimeSourceType } from '../rt-pbfs.ts';
 import { ApiKeyPool } from './api-key-pool.ts';
-import { fetchBlob } from './fetch-blob.ts';
+import { fetchBlobInMemory } from './fetch-blob.ts';
 import logger from './logger.ts';
 
 const pbfCache: Map<RealtimeSourceType, Buffer> = new Map();
@@ -25,7 +25,7 @@ type PbfPromise = Promise<{
 const fetchPbf = async ( pbfName: RealtimeSourceType,  urlTemplate: string, apiKeyPool: ApiKeyPool ): PbfPromise => {
   const apiKey = apiKeyPool.getKey();
   const url = urlTemplate.replace('{API_KEY}', apiKey);
-  const buffer = await fetchBlob(url, (value: string) => logger.info(value));
+  const buffer = await fetchBlobInMemory(url, (value: string) => logger.info(value));
   return {pbfName, buffer};
 };
 
