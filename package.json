@@ -1,11 +1,11 @@
 {
   "name": "@bikehopper/data-mirror",
-  "version": "4.4.0",
+  "version": "5.0.0",
   "description": "Node app that mirrors GTFS and OSM data sources for rest of the services",
   "main": "index.ts",
   "type": "module",
   "bin": {
-    "sync-data": "bin/cli.ts"
+    "sync-data": "dist/bin/cli.ts"
   },
   "engines": {
     "node": "26",
@@ -13,6 +13,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "build:cli": "tsc -p bin/tsconfig.json",
     "test": "vitest run --exclude \"dist/**\"",
     "test:debug": "vitest run --exclude \"dist/**\" --inspect-brk --no-file-parallelism",
     "start": "node index.ts",
