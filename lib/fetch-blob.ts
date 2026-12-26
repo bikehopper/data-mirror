@@ -1,7 +1,5 @@
 import { spawn } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { createReadStream } from 'node:fs';
-import { pipeline } from 'node:stream/promises';
+import { calcChecksumStreamed } from './calc-checksum.ts';
 
 export const fetchBlobInMemory = async (url: string, logger: (msg: string) => void, skipProgress: boolean = false): Promise<Buffer> => {
   logger(`Dowloading from ${url}`);
@@ -58,9 +56,7 @@ export const fetchBlobToDisk = async (url: string, fileLocation: string, logger:
     });
   });
 
-  const hash = createHash('sha256');
-  await pipeline(createReadStream(fileLocation), hash);
-  return hash.digest('hex');
+  return calcChecksumStreamed(fileLocation);
 }
 
 function extractCurlProgress(logLine: string): string | null {
