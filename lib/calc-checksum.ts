@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
+import { createReadStream } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
 
-export const calcChecksumInMemory = (buf: Buffer): string => {
-  const hasher = createHash('sha256');
-  hasher.update(buf);
-  return hasher.digest('hex');
-};
+export const calcChecksumStreamed = async (filePath: string): Promise<string> => {
+  const hash = createHash('sha256');
+  await pipeline(createReadStream(filePath), hash);
+  return hash.digest('hex');
+}
 
