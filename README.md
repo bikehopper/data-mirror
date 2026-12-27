@@ -35,12 +35,24 @@ OSM_PBF_URL=<full url where you can GET a osm pbf file>
 
 # Building
 
-This project uses transpiled Typescript when running. To transpile run:
+The server runs .ts directly in node, no building required:
+To run typecheck:
 ```
 npm run build
 ```
-then
+To start the server: 
 ```
 npm run start
 ```
-to start the server.
+
+The cli tool for syncing data requires building since node26 doesnt execute .ts files under `/node_modules`
+
+Build the cli using:
+``
+npm run build:cli
+```
+then run
+```
+npm publish
+```
+to publish the built cli to npm.
